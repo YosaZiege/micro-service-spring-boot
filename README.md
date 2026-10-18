@@ -34,3 +34,5 @@ Spring Boot qui permet de gérer des comptes bancaires.
 ```
 
 - H2 console : http://localhost:8081/h2-console
+- Swagger UI : http://localhost:8081/swagger-ui.html
+- GraphQL : http://localhost:8081/graphql (POST)

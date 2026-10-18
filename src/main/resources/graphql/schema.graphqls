@@ -1,0 +1,22 @@
+type Query {
+    comptesList: [Compte]
+    compteById(id: ID): Compte
+}
+
+type Mutation {
+    addCompte(solde: Float, type: TypeCompte): Compte
+    updateCompte(id: ID, solde: Float, type: TypeCompte): Compte
+    deleteCompte(id: ID): Boolean
+}
+
+type Compte {
+    id: ID
+    solde: Float
+    dateCreation: String
+    type: TypeCompte
+}
+
+enum TypeCompte {
+    COURANT
+    EPARGNE
+}
