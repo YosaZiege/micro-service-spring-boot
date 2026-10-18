@@ -1,7 +1,9 @@
 package com.school.banque.web;
 
-import com.school.banque.entities.Compte;
-import com.school.banque.repositories.CompteRepository;
+import com.school.banque.dto.CompteRequestDTO;
+import com.school.banque.dto.CompteResponseDTO;
+import com.school.banque.service.CompteService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,38 +17,33 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/banque")
+@RequiredArgsConstructor
 public class CompteRestController {
 
-    private final CompteRepository compteRepository;
-
-    public CompteRestController(CompteRepository compteRepository) {
-        this.compteRepository = compteRepository;
-    }
+    private final CompteService compteService;
 
     @GetMapping("/comptes")
-    public List<Compte> comptes() {
-        return compteRepository.findAll();
+    public List<CompteResponseDTO> comptes() {
+        return compteService.listComptes();
     }
 
     @GetMapping("/comptes/{id}")
-    public Compte compte(@PathVariable Long id) {
-        return compteRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Compte introuvable"));
+    public CompteResponseDTO compte(@PathVariable Long id) {
+        return compteService.getCompte(id);
     }
 
     @PostMapping("/comptes")
-    public Compte save(@RequestBody Compte compte) {
-        return compteRepository.save(compte);
+    public CompteResponseDTO save(@RequestBody CompteRequestDTO dto) {
+        return compteService.addCompte(dto);
     }
 
     @PutMapping("/comptes/{id}")
-    public Compte update(@PathVariable Long id, @RequestBody Compte compte) {
-        compte.setId(id);
-        return compteRepository.save(compte);
+    public CompteResponseDTO update(@PathVariable Long id, @RequestBody CompteRequestDTO dto) {
+        return compteService.updateCompte(id, dto);
     }
 
     @DeleteMapping("/comptes/{id}")
     public void delete(@PathVariable Long id) {
-        compteRepository.deleteById(id);
+        compteService.deleteCompte(id);
     }
 }
